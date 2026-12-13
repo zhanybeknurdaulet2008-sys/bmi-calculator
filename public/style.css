@@ -1,0 +1,103 @@
+:root {
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #667085;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #d0d5dd;
+  --underweight: #3b82f6;
+  --normal: #22c55e;
+  --overweight: #eab308;
+  --obese: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  padding: 28px 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+h1 { margin: 0 0 4px; font-size: 1.6rem; text-align: center; }
+.subtitle { margin: 0 0 20px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+label { display: block; margin: 14px 0 6px; font-weight: 600; font-size: 0.95rem; }
+
+input[type="number"] {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input[type="number"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover { background: var(--primary-dark); }
+
+.message { margin-top: 20px; padding: 14px 16px; border-radius: 8px; }
+.message p { margin: 4px 0; }
+
+.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.result { text-align: center; color: #fff; font-size: 1.05rem; }
+.result.underweight { background: var(--underweight); }
+.result.normal { background: var(--normal); }
+.result.overweight { background: var(--overweight); color: #422006; }
+.result.obese { background: var(--obese); }
+.bmi-value { font-size: 1.3rem; }
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.underweight { background: var(--underweight); }
+.dot.normal { background: var(--normal); }
+.dot.overweight { background: var(--overweight); }
+.dot.obese { background: var(--obese); }
+
+@media (max-width: 380px) {
+  .card { padding: 22px 16px; }
+  .legend { grid-template-columns: 1fr; }
+}
